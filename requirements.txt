@@ -1,0 +1,11 @@
+# Exact environment for running the tutorial notebook locally (Python >= 3.12).
+# Mirrors the pins in pyproject.toml (checked by tests/test_pins.py).
+# Use a fresh virtual environment: installing this into your NetKet environment
+# from the previous tutorials would change its jax/numpy versions.
+jax==0.12.0.1
+jaxlib==0.12.0.1
+numpy==2.5.5
+scipy==1.18.1
+matplotlib==3.11.2
+jupyterlab==4.6.6
+ipykernel==7.4.0
