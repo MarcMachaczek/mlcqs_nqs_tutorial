@@ -10,7 +10,9 @@ puts <task> into the error message.  Lines inside the block of the form
 
 A code cell that contains the line ``# SOLUTION CELL`` is dropped entirely, and
 so is a markdown cell that contains ``<!-- SOLUTION CELL -->`` (e.g. answers to
-discussion questions).  Outputs and execution counts are cleared.
+discussion questions).  Outputs and execution counts are cleared.  In markdown
+cells the path ``solutions/<solution notebook>`` becomes ``notebooks/<student
+notebook>``, so the Colab badge of each version opens that version.
 
 Usage (from the repository root)::
 
@@ -79,6 +81,8 @@ def make_student_notebook(src_path: Path, dst_path: Path) -> tuple[int, int]:
             n_dropped += 1
             continue
         if cell.cell_type != "code":
+            # links to the solution notebook (Colab badge) point to the student notebook instead
+            cell.source = cell.source.replace(f"solutions/{src_path.name}", f"notebooks/{dst_path.name}")
             kept.append(cell)
             continue
         if any(DROP_CELL.match(l) for l in cell.source.splitlines()):
