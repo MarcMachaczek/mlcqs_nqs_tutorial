@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "nqs_tutorial"
 version = "0.1.0"
-description = "Helper code for the MLCQS 2026 hands-on tutorial on NQS dynamics (t-VMC / TDVP)"
+description = "Helper code for the MLCQS 2026 hands-on tutorials on neural quantum states (Sessions A, B and C)"
 readme = "README.md"
 requires-python = ">=3.12"  # jax 0.12 requires Python >= 3.12 (Colab runs 3.13)
 license = { file = "LICENSE" }
@@ -37,3 +37,10 @@ dev = [
 
 [tool.setuptools]
 packages = ["nqs_tutorial"]
+# Sessions A and B use the single-file module notebooks/nqs_helpers.py. It is installed as a
+# top-level module, so `import nqs_helpers` also works on Colab after the pip install.
+py-modules = ["nqs_helpers"]
+
+[tool.setuptools.package-dir]
+nqs_tutorial = "nqs_tutorial"
+"" = "notebooks"  # where py-modules are looked up

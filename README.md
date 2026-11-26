@@ -1,27 +1,22 @@
-# Dynamics with Neural Quantum States — hands-on tutorial
+# Neural Quantum States — hands-on tutorials
 
-Hands-on tutorial of the NQS track of the school
+Hands-on tutorials of the NQS track of the school
 [*Machine Learning for Complex Quantum Systems*](https://indico.mlcqs.de/event/1/)
-(MPL Erlangen, 29 Nov – 4 Dec 2026). This is the third session of the track:
-after variational Monte Carlo for ground states of spins and fermions (Sessions A and B),
-we now do
-**real-time dynamics** with the time-dependent variational principle (t-VMC / TDVP),
-written from scratch in plain JAX.
+(MPL Erlangen, 29 Nov – 4 Dec 2026). In three sessions you write variational Monte Carlo code
+for neural quantum states from scratch in plain JAX.
 
-The notebooks of Sessions A and B are in this repository as well: `notebooks/session_A.ipynb`
-(variational Monte Carlo from scratch for the transverse-field Ising chain) and `notebooks/session_B.ipynb`
-(fermions: Slater determinants and hidden-fermion determinant states). They use the single-file helper
-module `notebooks/nqs_helpers.py` and the optimizer library `optax`, and they follow the same conventions
-as Session C.
+| Session | Topic | Colab | Notebook |
+|---|---|---|---|
+| A | Variational Monte Carlo from scratch: ground state of the transverse-field Ising chain | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MarcMachaczek/mlcqs_nqs_tutorial/blob/main/notebooks/session_A.ipynb) | [`notebooks/session_A.ipynb`](notebooks/session_A.ipynb) |
+| B | Fermions: Slater determinants and hidden-fermion determinant states | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MarcMachaczek/mlcqs_nqs_tutorial/blob/main/notebooks/session_B.ipynb) | [`notebooks/session_B.ipynb`](notebooks/session_B.ipynb) |
+| C | Real-time dynamics with the time-dependent variational principle (t-VMC / TDVP) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MarcMachaczek/mlcqs_nqs_tutorial/blob/main/notebooks/nqs_dynamics.ipynb) | [`notebooks/nqs_dynamics.ipynb`](notebooks/nqs_dynamics.ipynb) |
 
-## How to run the notebook
+## How to run the notebooks
 
 ### Option A — Google Colab (recommended, nothing to install)
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MarcMachaczek/mlcqs_nqs_tutorial/blob/main/notebooks/nqs_dynamics.ipynb)
-
-Click the badge, then **File → Save a copy in Drive** so that your edits are kept.
-The first cell installs the small helper package from this repository, with exactly pinned
+Click the badge of your session, then **File → Save a copy in Drive** so that your edits are kept.
+The setup cell of each notebook installs the helper code from this repository, with exactly pinned
 versions of JAX and friends. It may restart the runtime once to load them. In that case, run the cell
 again. A CPU runtime is sufficient.
 
@@ -36,7 +31,7 @@ git clone https://github.com/MarcMachaczek/mlcqs_nqs_tutorial.git
 cd mlcqs_nqs_tutorial
 python -m venv .venv && source .venv/bin/activate      # or: uv venv && source .venv/bin/activate
 pip install -e ".[notebook]"                           # or: uv pip install -e ".[notebook]"
-jupyter lab notebooks/nqs_dynamics.ipynb
+jupyter lab notebooks/
 ```
 
 ## Repository layout
@@ -45,14 +40,16 @@ jupyter lab notebooks/nqs_dynamics.ipynb
 notebooks/      student notebooks (exercises marked with "# TODO")  <- start here
                 and nqs_helpers.py, the helper module of Sessions A and B
 solutions/      solution notebooks with instructor notes
-nqs_tutorial/   helper package: Hamiltonian, exact reference, samplers, checks, plotting
+nqs_tutorial/   helper package of Session C: Hamiltonian, exact reference, samplers, checks, plotting
 scripts/        tooling to generate the student notebooks from the solution notebooks
-tests/          tests for the helper package and the tooling
+tests/          tests for the helper code and the tooling
 ```
+
+`pip install` installs both the package `nqs_tutorial` and the module `nqs_helpers`.
 
 ## For maintainers
 
-The notebook in `solutions/` contains the solution. Solution code is wrapped in
+The notebooks in `solutions/` contain the solutions. Solution code is wrapped in
 `# SOLUTION BEGIN` / `# SOLUTION END` markers; cells containing `# SOLUTION CELL` are
 dropped from the student version. After editing, run
 
