@@ -8,6 +8,12 @@ we now do
 **real-time dynamics** with the time-dependent variational principle (t-VMC / TDVP),
 written from scratch in plain JAX.
 
+The notebooks of Sessions A and B are in this repository as well: `notebooks/session_A.ipynb`
+(variational Monte Carlo from scratch for the transverse-field Ising chain) and `notebooks/session_B.ipynb`
+(fermions: Slater determinants and hidden-fermion determinant states). They use the single-file helper
+module `notebooks/nqs_helpers.py` and the optimizer library `optax`, and they follow the same conventions
+as Session C.
+
 ## How to run the notebook
 
 ### Option A — Google Colab (recommended, nothing to install)
@@ -22,7 +28,8 @@ again. A CPU runtime is sufficient.
 ### Option B — locally
 
 You need Python ≥ 3.12. All package versions are pinned exactly, so please use a **fresh**
-virtual environment rather than an existing environment from the previous sessions:
+virtual environment rather than an existing environment (e.g. one with NetKet).
+The same environment serves Sessions A, B and C:
 
 ```bash
 git clone https://github.com/MarcMachaczek/mlcqs_nqs_tutorial.git
@@ -35,10 +42,11 @@ jupyter lab notebooks/nqs_dynamics.ipynb
 ## Repository layout
 
 ```
-notebooks/      student notebook (exercises marked with "# TODO")  <- start here
-solutions/      solution notebook with instructor notes
+notebooks/      student notebooks (exercises marked with "# TODO")  <- start here
+                and nqs_helpers.py, the helper module of Sessions A and B
+solutions/      solution notebooks with instructor notes
 nqs_tutorial/   helper package: Hamiltonian, exact reference, samplers, checks, plotting
-scripts/        tooling to generate the student notebook from the solution notebook
+scripts/        tooling to generate the student notebooks from the solution notebooks
 tests/          tests for the helper package and the tooling
 ```
 
