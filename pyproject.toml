@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools==84.2.1"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,7 +8,8 @@ version = "0.1.0"
 description = "Helper code for the MLCQS 2026 hands-on tutorials on neural quantum states (Sessions A, B and C)"
 readme = "README.md"
 requires-python = ">=3.12"  # jax 0.12 requires Python >= 3.12 (Colab runs 3.13)
-license = { file = "LICENSE" }
+license = "Apache-2.0"
+license-files = ["LICENSE"]
 # All versions are pinned exactly, on purpose: every participant runs the same code
 # on the same versions. Bump them together and re-run `make execute` + `make test`.
 dependencies = [

@@ -225,9 +225,3 @@ __marimo__/
 notebooks/**/*.nbconvert.ipynb
 solutions/**/*.nbconvert.ipynb
 .idea/
-
-
-# private, not part of the public repository
-/CLAUDE.md
-/handout/
-/archive/
