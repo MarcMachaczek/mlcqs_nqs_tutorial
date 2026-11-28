@@ -2,7 +2,7 @@
 
 Hands-on tutorials of the NQS track of the school
 [*Machine Learning for Complex Quantum Systems*](https://indico.mlcqs.de/event/1/)
-(MPL Erlangen, 29 Nov – 4 Dec 2026). In three sessions you write variational Monte Carlo code
+(MPL Erlangen, 30 Nov – 4 Dec 2026). In three sessions you write variational Monte Carlo code
 for neural quantum states from scratch in plain JAX.
 
 | Session | Topic | Colab | Notebook |
