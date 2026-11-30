@@ -223,5 +223,4 @@ __marimo__/
 # tutorial-specific
 *.egg-info/
 notebooks/**/*.nbconvert.ipynb
-solutions/**/*.nbconvert.ipynb
 .idea/

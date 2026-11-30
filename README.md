@@ -11,6 +11,13 @@ for neural quantum states from scratch in plain JAX.
 | B | Fermions: Slater determinants and hidden-fermion determinant states | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MarcMachaczek/mlcqs_nqs_tutorial/blob/main/notebooks/session_B.ipynb) | [`notebooks/session_B.ipynb`](notebooks/session_B.ipynb) |
 | C | Real-time dynamics with the time-dependent variational principle (t-VMC / TDVP) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MarcMachaczek/mlcqs_nqs_tutorial/blob/main/notebooks/nqs_dynamics.ipynb) | [`notebooks/nqs_dynamics.ipynb`](notebooks/nqs_dynamics.ipynb) |
 
+## Handout
+
+The handout [`Handout_NQS_track.pdf`](Handout_NQS_track.pdf) covers all three sessions: the
+background, the algorithms, every task (core ★, optional ○, pen & paper ✎) and the references.
+Keep it open next to the notebook of your session. The task labels (A1, A2, …) are the same in
+the handout and in the notebooks.
+
 ## How to run the notebooks
 
 ### Option A — Google Colab (recommended, nothing to install)
@@ -37,32 +44,25 @@ jupyter lab notebooks/
 ## Repository layout
 
 ```
-notebooks/      student notebooks (exercises marked with "# TODO")  <- start here
-                and nqs_helpers.py, the helper module of Sessions A and B
-solutions/      solution notebooks with instructor notes
-nqs_tutorial/   helper package of Session C: Hamiltonian, exact reference, samplers, checks, plotting
-scripts/        tooling to generate the student notebooks from the solution notebooks
-tests/          tests for the helper code and the tooling
+Handout_NQS_track.pdf   handout of Sessions A, B and C
+notebooks/              notebooks (exercises marked with "# TODO")  <- start here
+                        and nqs_helpers.py, the helper module of Sessions A and B
+nqs_tutorial/           helper package of Session C: Hamiltonian, exact reference, samplers, checks, plotting
+tests/                  tests for the helper code and the notebooks
 ```
 
 `pip install` installs both the package `nqs_tutorial` and the module `nqs_helpers`.
 
-## For maintainers
-
-The notebooks in `solutions/` contain the solutions. Solution code is wrapped in
-`# SOLUTION BEGIN` / `# SOLUTION END` markers; cells containing `# SOLUTION CELL` are
-dropped from the student version. After editing, run
+## Tests
 
 ```bash
 pip install -e ".[dev]"
-make student     # regenerate notebooks/ from solutions/
-make execute     # run every solution notebook top to bottom from a clean kernel
-make test        # unit tests, including a check that no solution leaks into notebooks/
+pytest
 ```
 
 All dependencies are pinned exactly in `pyproject.toml` (mirrored in `requirements.txt`; a test
-checks that both agree). To upgrade, bump the pins together, reinstall, and re-run
-`make execute` and `make test`.
+checks that both agree). To upgrade, bump the pins together, reinstall, and re-run the notebooks
+and the tests.
 
 ## License
 

@@ -11,7 +11,7 @@ requires-python = ">=3.12"  # jax 0.12 requires Python >= 3.12 (Colab runs 3.13)
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 # All versions are pinned exactly, on purpose: every participant runs the same code
-# on the same versions. Bump them together and re-run `make execute` + `make test`.
+# on the same versions. Bump them together, re-run the notebooks and `pytest`.
 dependencies = [
     "jax==0.12.0.1",
     "jaxlib==0.12.0.1",
@@ -27,12 +27,10 @@ notebook = [
     "jupyterlab==4.6.6",
     "ipykernel==7.4.0",
 ]
-# Everything needed to edit, execute and strip the notebooks (maintainers).
+# Running the tests (maintainers).
 dev = [
     "nqs_tutorial[notebook]",
     "nbformat==5.11.1",
-    "nbconvert==7.17.2",
-    "nbclient==0.11.0",
     "pytest==9.2.0",
 ]
 
