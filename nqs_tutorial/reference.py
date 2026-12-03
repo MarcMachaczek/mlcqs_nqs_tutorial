@@ -45,7 +45,7 @@ def connected_tfi(sigma, J, h):
 def local_energy(params, sigma, J, h):
     """E_loc(sigma) = <sigma|H|psi> / <sigma|psi> for one configuration sigma."""
     connected, elements = connected_tfi(sigma, J, h)
-    log_psi_connected = jax.vmap(log_psi, in_axes=(None, 0))(params, connected)
+    log_psi_connected = log_psi_all(params, connected)
     return jnp.sum(elements * jnp.exp(log_psi_connected - log_psi(params, sigma)))
 
 
